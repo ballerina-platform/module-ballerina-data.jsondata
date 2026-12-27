@@ -236,7 +236,7 @@ public class JsonCreator {
     static Object convertAndUpdateCurrentJsonNode(JsonParser.StateMachine sm, String value, Type type,
                                                   boolean isStringElement) {
         Object currentJson = sm.currentJsonNode;
-        if (sm.nilAsOptionalField && !type.isNilable() && value.equals(Constants.NULL_VALUE)
+        if (!isStringElement && sm.nilAsOptionalField && !type.isNilable() && value.equals(Constants.NULL_VALUE)
                 && sm.currentField != null && SymbolFlags.isFlagOn(sm.currentField.getFlags(), SymbolFlags.OPTIONAL)) {
                 return null;
         }
