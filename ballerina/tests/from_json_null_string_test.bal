@@ -53,3 +53,12 @@ function nullStringDataProvider() returns [string, typedesc<record {}>, record {
     [string `{"names":["a","null","b"]}`, OptionalNames, {"names": ["a", "null", "b"]}],
     [string `{"name":null}`, OptionalName, {}]
 ];
+
+@test:Config {
+    groups: ["nullString"]
+}
+isolated function testNullListMemberWithNilAsOptionalField() {
+    string[]|Error result = parseString("[null]", nilAsOptionalFieldOptions);
+    test:assertTrue(result is Error);
+    test:assertEquals((<Error>result).message(), "incompatible expected type 'string' for value 'null'");
+}
